@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="midnight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="SkyWind's Toolbox 共用工具模板">
+  <meta property="og:title" content="共用工具模板｜SkyWind's Toolbox">
+  <!-- SITE_METADATA -->
+  <title>共用工具模板｜SkyWind's Toolbox</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/tool.css">
+  <script type="module" src="./tool.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至工具內容</a>
+  <header class="tool-header">
+    <div class="shell tool-bar">
+      <a class="brand" href="__MAIN_SITE__" aria-label="返回 SkyWind's Toolbox">
+        <img src="./assets/mark.svg" width="32" height="32" alt=""><span class="brand-type"><img class="brand-signature" src="./assets/signature.svg" width="92" height="29" alt=""><strong>Toolbox</strong></span>
+      </a>
+      <button id="theme" class="secondary-button" type="button">切換外觀</button>
+    </div>
+  </header>
+  <main class="shell tool-main" id="main" tabindex="-1">
+    <a class="back-link" href="__MAIN_SITE__">← 返回工具箱</a>
+    <h1>共用工具模板</h1>
+    <p class="tool-intro">以此頁面作為獨立工具的開發起點。</p>
+    <section class="glass tool-panel" aria-labelledby="tool-title">
+      <h2 id="tool-title">工具操作區</h2>
+      <p>在這裡放置工具的輸入、操作與結果介面。</p>
+    </section>
+    <details class="glass tool-panel">
+      <summary>版本與更新資訊</summary>
+      <p>v1.0.0 · 共用品牌、主題、操作元件與回到工具箱的入口。</p>
+    </details>
+  </main>
+</body>
+</html>
+

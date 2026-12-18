@@ -1,0 +1,79 @@
+[
+  {
+    "id": "pokemon-go-search",
+    "name": "Pokémon GO 搜尋助手",
+    "summary": "依六階段篩選寶可夢，快速複製遊戲內搜尋指令。",
+    "category": "遊戲",
+    "keywords": [
+      "寶可夢",
+      "背包",
+      "搜尋"
+    ],
+    "icon": "gamepad",
+    "status": "planned"
+  },
+  {
+    "id": "seal-shrinkage-calculator",
+    "name": "油封縮水計算器",
+    "summary": "依成品尺寸反推模具尺寸，整理各部位的縮水補償。",
+    "category": "工程",
+    "keywords": [
+      "模具",
+      "Y 唇",
+      "縮水率"
+    ],
+    "icon": "ruler",
+    "status": "planned"
+  },
+  {
+    "id": "engineering-unit-converter",
+    "name": "工程單位換算",
+    "summary": "換算工程常用的長度、壓力、扭矩等單位。",
+    "category": "工程",
+    "keywords": [
+      "單位",
+      "換算"
+    ],
+    "icon": "repeat",
+    "status": "planned"
+  },
+  {
+    "id": "running-calculator",
+    "name": "跑步計算工具",
+    "summary": "由配速、距離與時間推算訓練及完賽目標。",
+    "category": "運動",
+    "keywords": [
+      "跑步",
+      "馬拉松",
+      "配速"
+    ],
+    "icon": "activity",
+    "status": "planned"
+  },
+  {
+    "id": "cycling-calculator",
+    "name": "自行車計算工具",
+    "summary": "依 FTP 計算訓練功率區間。",
+    "category": "運動",
+    "keywords": [
+      "單車",
+      "瓦數",
+      "FTP"
+    ],
+    "icon": "bike",
+    "status": "planned"
+  },
+  {
+    "id": "cobblemon-team-builder",
+    "name": "Cobblemon 隊伍助手",
+    "summary": "整理隊伍配置、培養資訊與屬性搭配。",
+    "category": "遊戲",
+    "keywords": [
+      "寶可夢",
+      "隊伍",
+      "養成"
+    ],
+    "icon": "layers",
+    "status": "planned"
+  }
+]

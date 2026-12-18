@@ -1,0 +1,9 @@
+body { background-image: radial-gradient(ellipse at 80% 0, rgb(104 82 217 / .20), transparent 54%); min-height: 100vh; }
+.tool-header { border-bottom: 1px solid var(--line); }
+.tool-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 66px; }
+.tool-main { width: min(100% - 32px, 960px); padding-block: 25px max(25px, env(safe-area-inset-bottom)); }
+.back-link { color: var(--accent); display: inline-flex; align-items: center; min-height: 44px; }
+.tool-main h1 { margin-top: 9px; font-size: clamp(1.8rem, 4vw, 3rem); }
+.tool-panel { margin-top: 15px; padding: clamp(12px, 4vw, 24px); border-color: var(--tool-accent, var(--glass-edge)); }
+.tool-panel p,.tool-intro { color: var(--muted); }
+.tool-panel summary { min-height: 44px; padding-block: 9px; }

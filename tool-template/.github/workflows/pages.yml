@@ -1,0 +1,62 @@
+name: Deploy independent tool
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Stage independent site
+        env:
+          MAIN_SITE: ${{ vars.SWT_MAIN_SITE }}
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          python3 - <<'PY'
+          import html
+          import os
+          import shutil
+          from pathlib import Path
+          from urllib.parse import urlsplit
+
+          output = Path('public')
+          output.mkdir(exist_ok=True)
+          main = os.environ['MAIN_SITE'].strip()
+          parsed = urlsplit(main)
+          if parsed.scheme != 'https' or not parsed.netloc:
+              raise SystemExit('Set SWT_MAIN_SITE to the HTTPS URL of the main toolbox.')
+          canonical = os.environ['PAGES_URL'].rstrip('/') + '/'
+          canonical = html.escape(canonical, quote=True)
+          metadata = f'<link rel="canonical" href="{canonical}"><meta property="og:url" content="{canonical}">'
+          page = Path('index.html').read_text(encoding='utf-8')
+          (output / 'index.html').write_text(page.replace('__MAIN_SITE__', html.escape(main, quote=True))
+              .replace('<!-- SITE_METADATA -->', metadata), encoding='utf-8')
+          for name in ['assets', 'styles']:
+              shutil.copytree(name, output / name, dirs_exist_ok=True)
+          for name in ['.nojekyll', 'tool.js']:
+              shutil.copy2(name, output)
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: deployment
