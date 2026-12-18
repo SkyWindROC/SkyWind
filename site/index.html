@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="midnight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="天風的個人工具箱。從工程換算到遊戲與運動，探索工具，創造更多可能。">
+  <meta name="theme-color" content="#080B16">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SkyWind's Toolbox">
+  <meta property="og:description" content="探索工具，創造更多可能。">
+  <meta property="og:locale" content="zh_TW">
+  <!-- SITE_METADATA -->
+  <title>SkyWind's Toolbox｜天風的個人工具箱</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="./assets/favicon.ico">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/site.css">
+  <script type="module" src="./scripts/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至主要內容</a>
+  <div class="nebula" aria-hidden="true"></div>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <header class="masthead">
+    <div class="shell header-inner">
+      <a class="brand" href="#home" aria-label="SkyWind's Toolbox 首頁">
+        <img src="./assets/mark.svg" alt="" width="32" height="32">
+        <span class="brand-type"><img class="brand-signature" src="./assets/signature.svg" width="92" height="29" alt=""><strong>Toolbox</strong></span>
+      </a>
+      <nav id="desktop-nav" class="desktop-nav" aria-label="主要導覽"></nav>
+      <button class="icon-button header-action" type="button" id="theme-toggle" aria-label="切換外觀"></button>
+      <details id="mobile-menu" class="mobile-menu">
+        <summary class="icon-button" aria-label="更多頁面"></summary>
+        <nav class="glass menu-panel" aria-label="更多頁面"></nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" class="shell" tabindex="-1">
+    <noscript><p class="glass empty">請啟用 JavaScript 以使用搜尋、收藏與工具設定。</p></noscript>
+    <section id="view-home" data-view aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-orbit" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b><b></b></div>
+        <div class="hero-content">
+          <h1 id="home-title">
+            <img class="signature" src="./assets/signature.svg" width="322" height="102" alt="SkyWind's" fetchpriority="high">
+            <span class="toolbox">Toolbox</span>
+          </h1>
+          <p class="subtitle">天風的個人工具箱<span id="english-subtitle" hidden> <span aria-hidden="true">·</span> Personal toolkit</span></p>
+          <p class="tagline">探索工具，創造更多可能。</p>
+          <form id="home-search" class="hero-search" role="search" aria-label="從首頁搜尋工具">
+            <span data-icon="search"></span>
+            <input id="home-query" type="search" aria-label="搜尋工具" placeholder="搜尋工具名稱、分類或關鍵字" maxlength="120">
+            <button type="submit" class="primary-button">搜尋</button>
+          </form>
+        </div>
+      </div>
+      <div class="overview">
+        <section aria-labelledby="frequent-title">
+          <div class="section-title"><h2 id="frequent-title"><span data-icon="activity"></span>常用工具</h2><a class="text-link" href="#tools">全部工具 <span data-icon="arrow-right"></span></a></div>
+          <div id="frequent" class="mini-grid"></div>
+        </section>
+        <section id="recent-section" aria-labelledby="recent-title">
+          <div class="section-title"><h2 id="recent-title"><span data-icon="history"></span>最近使用</h2></div>
+          <div id="recent" class="mini-grid"></div>
+        </section>
+      </div>
+      <section class="home-plan" aria-labelledby="home-plan-title">
+        <div class="section-title"><h2 id="home-plan-title"><span data-icon="layers"></span>開發計畫</h2><a class="text-link" href="#roadmap">查看開發計畫 <span data-icon="arrow-right"></span></a></div>
+        <div id="home-roadmap" class="grid"></div>
+      </section>
+    </section>
+
+    <section id="view-tools" data-view hidden aria-labelledby="tools-title">
+      <div class="page-heading"><h1 id="tools-title">全部工具</h1><p>搜尋與篩選已正式發布的工具。</p></div>
+      <div class="catalog-controls">
+        <label class="search-field"><span data-icon="search"></span><input id="tool-query" type="search" aria-label="搜尋工具" maxlength="120" placeholder="搜尋工具名稱、分類或關鍵字"></label>
+        <div class="toolbar">
+          <div id="categories" class="filters" role="group" aria-label="工具分類"></div>
+          <div class="tool-options">
+            <label class="control-label">排序 <select id="tool-sort" aria-label="工具排序"></select></label>
+            <button type="button" id="layout-toggle" class="icon-button" aria-label="切換列表"></button>
+            <button type="button" id="tools-edit" class="secondary-button edit-button">編輯排列</button>
+          </div>
+        </div>
+      </div>
+      <p id="catalog-count" class="results-count" aria-live="polite"></p>
+      <div id="catalog" class="grid"></div>
+    </section>
+
+    <section id="view-favorites" data-view hidden aria-labelledby="favorites-title">
+      <div class="page-heading"><h1 id="favorites-title">我的收藏</h1><p>收藏或置頂工具，方便下次開啟。</p></div>
+      <div class="favorite-controls"><button type="button" id="favorites-edit" class="secondary-button edit-button">編輯排列</button></div>
+      <p id="favorite-order-hint" class="results-count" hidden>拖曳把手，或用上移、下移按鈕排列。置頂工具優先。</p>
+      <div id="favorites" class="grid"></div>
+    </section>
+
+    <section id="view-roadmap" data-view hidden aria-labelledby="roadmap-title">
+      <div class="page-heading"><h1 id="roadmap-title">開發計畫</h1><p>查看各項工具的開發進度。</p></div>
+      <div id="roadmap" class="grid"></div>
+    </section>
+
+    <section id="view-changelog" data-view hidden aria-labelledby="changelog-title">
+      <div class="page-heading"><h1 id="changelog-title">更新紀錄</h1><p>主網站與各獨立工具的版本變更。</p></div>
+      <div id="changelog" class="timeline"></div>
+    </section>
+
+    <section id="view-settings" data-view hidden aria-labelledby="settings-title">
+      <div class="page-heading"><h1 id="settings-title">網站設定</h1><p>設定會保存在目前的瀏覽器。</p></div>
+      <div id="settings" class="settings-grid"></div>
+    </section>
+
+    <section id="view-about" data-view hidden aria-labelledby="about-title">
+      <div class="page-heading"><h1 id="about-title">關於本站</h1><p>SkyWind's Toolbox</p></div>
+      <article class="glass info-panel">
+        <h2>天風的個人工具箱</h2>
+        <p>SkyWind's Toolbox（SWT）由天風製作，整理工程、遊戲、運動與生活工具。各項工具可透過自己的網址獨立使用。</p>
+        <h2>個人資料</h2>
+        <p>收藏、設定與使用紀錄保存在目前的瀏覽器。你可以在網站設定匯出與還原資料。</p>
+        <h2>免責聲明</h2>
+        <p>工具的計算值與整理結果供參考。使用於工程製造或其他需要精確判斷的用途時，請核對輸入、單位與適用條件。</p>
+      </article>
+    </section>
+
+    <section id="view-missing" data-view hidden aria-labelledby="missing-title">
+      <div class="page-heading"><h1 id="missing-title">找不到這個頁面</h1><p>請確認網址，或返回工具箱首頁。</p><a class="primary-button" href="#home">返回首頁</a></div>
+    </section>
+  </main>
+
+  <footer class="shell footer"><span>SkyWind's Toolbox</span><a href="#about">關於本站</a></footer>
+  <nav id="mobile-nav" class="bottom-nav" aria-label="快速導覽"></nav>
+  <dialog id="dialog" class="glass dialog" aria-labelledby="dialog-title">
+    <div class="dialog-heading"><h2 id="dialog-title"></h2><button id="dialog-close" class="icon-button" type="button" aria-label="關閉" data-icon="x"></button></div>
+    <div id="dialog-content"></div>
+  </dialog>
+  <div id="status" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+
+
