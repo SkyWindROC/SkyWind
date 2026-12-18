@@ -162,8 +162,10 @@ function renderHome() {
   const published = getPublished();
   const unpinned = {...prefs, pins: []};
   const used = published.filter((tool) => Object.hasOwn(prefs.usage, tool.id));
-  showCards('frequent', sortTools(used, 'popular', unpinned).slice(0, 3),
-    published.length ? '開啟工具後，這裡會顯示最常使用的項目。' : '工具正式發布後，即可從全部工具開啟。', {symbol:'grid'});
+  const showLatest = published.length > 0 && !used.length;
+  get('frequent-title').innerHTML = showLatest ? icon('grid') + '最新上架' : icon('activity') + '常用工具';
+  const featured = showLatest ? sortTools(published, 'newest', unpinned) : sortTools(used, 'popular', unpinned);
+  showCards('frequent', featured.slice(0, 3), '工具正式發布後，即可從全部工具開啟。', {symbol:'grid'});
   get('recent-section').hidden = !prefs.showRecent;
   if (prefs.showRecent) showCards('recent', sortTools(used, 'used', unpinned).slice(0, 3), '最近開啟的工具會顯示於此。', {symbol:'history'});
   const planned = [...index.values()].filter((tool) => tool.status !== 'published').length;
@@ -568,5 +570,3 @@ if (updatesResult.status === 'fulfilled') updates = updatesResult.value;
 else updatesFailed = true;
 loaded = true;
 if (route !== 'settings') render();
-
-
