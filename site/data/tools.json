@@ -10,7 +10,11 @@
       "搜尋"
     ],
     "icon": "gamepad",
-    "status": "planned"
+    "status": "published",
+    "url": "https://skywindroc.github.io/pokemon-go-tools/",
+    "version": "1.0.0",
+    "publishedAt": "2026-12-18",
+    "updatedAt": "2026-12-18"
   },
   {
     "id": "seal-shrinkage-calculator",
