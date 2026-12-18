@@ -39,8 +39,9 @@ test('SkyWind’s Toolbox acceptance', async (t) => {
 
   await t.test('production index, layouts, navigation, glass, 404 and independent template', async () => {
     await go('home');
-    await text('目前有 6 項工具列於開發計畫。').waitFor();
-    assert.equal(await p.locator('#view-home [data-id]').count(),0);
+    await text('目前有 5 項工具列於開發計畫。').waitFor();
+    await p.getByRole('heading',{name:'最新上架',exact:true}).waitFor();
+    assert.equal(await p.locator('#frequent [data-open]').getAttribute('href'),'https://skywindroc.github.io/pokemon-go-tools/');
     if (output) {
       mkdirSync(output,{recursive:true});
       await p.screenshot({path:join(output,'home-desktop.png')});
@@ -58,14 +59,15 @@ test('SkyWind’s Toolbox acceptance', async (t) => {
     assert.deepEqual(glass,['16px','blur(16px)','rgba(17, 24, 44, 0.55)','rgba(129, 140, 248, 0.8)']);
     await p.locator('#home-query').fill('工程');
     await button('搜尋').click();
-    await text('目前尚無正式發布的工具。').waitFor();
+    await text('找不到符合條件的工具。').waitFor();
     assert.equal(await p.locator('#tool-query').inputValue(),'工程');
-    assert.equal(await p.locator('#categories').isVisible(),false);
+    assert.equal(await button('遊戲').isVisible(),true);
     for (const route of ['changelog','settings','about','favorites','roadmap']) {
       await go(route);
       await p.locator('#view-' + route).waitFor();
     }
-    assert.equal(await p.locator('#roadmap [data-id]').count(),6);
+    assert.equal(await p.locator('#roadmap [data-id]').count(),5);
+    assert.equal(await p.locator('#roadmap [data-id="pokemon-go-search"]').count(),0);
     assert.equal(await p.locator('#roadmap a').count(),0);
     for (const [width,columns] of [[1600,4],[1440,4],[1439,3],[1024,3],[1023,2],[600,2],[599,2],[360,2],[359,1],[320,1]]) {
       await p.setViewportSize({width,height:820});
@@ -246,7 +248,7 @@ test('SkyWind’s Toolbox acceptance', async (t) => {
         }).observe({type:'event',buffered:true,durationThreshold:16});
       });
       await go('home',live);
-      await text('目前有 6 項工具列於開發計畫。',live).waitFor();
+      await text('目前有 5 項工具列於開發計畫。',live).waitFor();
       const frames = () => live.evaluate(() => window.swtMetrics.frames);
       const start = await frames();
       await live.waitForTimeout(1200);
@@ -279,7 +281,3 @@ test('SkyWind’s Toolbox acceptance', async (t) => {
   });
   assert.deepEqual(errors,[]);
 });
-
-
-
-
